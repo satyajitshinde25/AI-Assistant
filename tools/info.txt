@@ -1,0 +1,24 @@
+#This is the sample response from tavily
+#     {
+#     "query": "What is LangGraph?",
+#     "follow_up_questions": None,
+#     "answer": None,
+#     "images": [],
+#     "results": [
+#         {
+#             "title": "LangGraph Documentation",
+#             "url": "https://docs.langchain.com/...",
+#             "content": "LangGraph is a low-level orchestration framework...",
+#             "score": 0.98,
+#             "raw_content": None
+#         },
+#         {
+#             "title": "Introduction to LangGraph",
+#             "url": "https://example.com/langgraph",
+#             "content": "LangGraph helps developers build stateful agents...",
+#             "score": 0.91,
+#             "raw_content": None
+#         }
+#     ],
+#     "response_time": 1.2
+# }

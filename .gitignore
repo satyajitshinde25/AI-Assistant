@@ -1,0 +1,37 @@
+# Environment variables & secrets (NEVER commit!)
+.env
+.env.*
+!.env.example
+
+# Personal OAuth token stores (NEVER commit!)
+.gmail_mcp_tokens/
+.drive_mcp_tokens/
+
+# Local chat JSON backup
+.streamlit_chats.json
+
+# Python environments & caches
+.venv/
+.venv-mcp/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+
+# PyInstaller / EXE build artifacts
+build/
+dist/
+*.spec
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
