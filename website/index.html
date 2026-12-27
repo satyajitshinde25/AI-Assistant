@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Assistant — Local-First Multi-User AI Workspace</title>
+  <meta
+    name="description"
+    content="Download the Windows AI Assistant with PostgreSQL STM/LTM memory, bring-your-own API keys, MCP tools (Gmail, Drive, GitHub, Filesystem, Context7), and Human-in-the-Loop approvals."
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-dot"></span>
+        <span>AI Assistant</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#features">Features</a>
+        <a href="#tools">Tools</a>
+        <a href="#download">Download</a>
+        <a href="docs.html">Documentation</a>
+        <a href="https://github.com/satyajitshinde25/AI-Assistant" target="_blank" rel="noopener">GitHub</a>
+        <a class="nav-cta" href="#download">Download .exe</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="pill-badge">✦ LangGraph · PostgreSQL Memory · MCP Tools · HITL Safety</div>
+        <h1>Your Private AI Workspace, <span class="accent">Built for Control</span></h1>
+        <p class="hero-sub">
+          A local-first, multi-user AI Assistant powered by Gemini, durable PostgreSQL Short-Term &amp;
+          Long-Term Memory, plug-and-play MCP tools, and mandatory approval before risky actions run.
+        </p>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" data-download-exe href="#download">
+            ⬇ Download for Windows (.exe)
+          </a>
+          <a class="btn btn-secondary" href="docs.html">
+            📖 Read Documentation
+          </a>
+        </div>
+        <div class="hero-meta">
+          Windows 10/11 (64-bit) · Package: <code>AI-Assistant-Windows.zip</code> ·
+          <a data-releases-page href="https://github.com/satyajitshinde25/AI-Assistant/releases" target="_blank" rel="noopener">All Releases</a>
+        </div>
+
+        <div class="preview-card">
+          <img src="assets/workflow.png" alt="AI Assistant LangGraph Memory & Tool Workflow" />
+          <div class="preview-caption">
+            End-to-end LangGraph orchestration with persistent PostgreSQL memory, MCP tool loops, and Human-in-the-Loop approval.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="container">
+        <div class="section-header">
+          <h2>Everything you need in a local AI product</h2>
+          <p>Simple architecture, strong safety defaults, and full ownership of your chats, memories, and API keys.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">🧠</div>
+            <h3>Postgres STM &amp; LTM Memory</h3>
+            <p>
+              Durable conversation checkpoints with automatic rolling summarization (STM), plus deduplicated
+              cross-chat user facts and preferences stored in PostgreSQL (LTM) with a built-in Memory Inspector.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🛡</div>
+            <h3>Human-in-the-Loop (Default ON)</h3>
+            <p>
+              Sensitive actions — sending or deleting emails, modifying Drive or local files, GitHub writes,
+              and every PowerShell command — pause with clear <strong>Approve / Reject</strong> buttons.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔑</div>
+            <h3>Bring Your Own API Keys</h3>
+            <p>
+              Every user manages their own Gemini, Tavily, Weather, Stock, ExchangeRate, GitHub PAT, and
+              Google OAuth credentials in the sidebar and toggles only the tools they want active.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">👤</div>
+            <h3>Multi-User Accounts</h3>
+            <p>
+              Built-in Sign In / Create Account backed by salted PBKDF2-HMAC-SHA256 password hashes in Postgres.
+              Each user gets isolated chats, memories, settings, and OAuth token folders.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📬</div>
+            <h3>Single-Account Gmail &amp; Drive</h3>
+            <p>
+              Clean single-account Google OAuth integration per user with encrypted local token storage,
+              live connection badges, and one-click Disconnect to switch accounts anytime.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📦</div>
+            <h3>One-Folder Windows Build</h3>
+            <p>
+              Packaged with PyInstaller into <code>dist\AI-Assistant\AI-Assistant.exe</code>. Automatically
+              checks PostgreSQL, creates <code>%LOCALAPPDATA%\AI-Assistant\.env</code>, and opens your browser.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section id="architecture">
+      <div class="container">
+        <div class="section-header">
+          <h2>How every message flows</h2>
+          <p>Clean, readable LangGraph pipeline powered by PostgreSQL 16.</p>
+        </div>
+
+        <div class="flow">
+          <div class="flow-node">
+            <strong>START</strong>
+            <span>New user prompt</span>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node">
+            <strong>remember</strong>
+            <span>Extract new LTM facts</span>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node">
+            <strong>chat_node</strong>
+            <span>LTM + STM summary + Gemini</span>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node hitl">
+            <strong>tools (HITL)</strong>
+            <span>Approve / Reject risky calls</span>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node">
+            <strong>summarize</strong>
+            <span>Prune old turns (&gt;2)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools Reference -->
+    <section id="tools">
+      <div class="container">
+        <div class="section-header">
+          <h2>Modular Tools &amp; Safety Matrix</h2>
+          <p>Enable only what you need. High-impact tools are disabled by default and guarded by HITL.</p>
+        </div>
+
+        <div class="table-controls">
+          <span style="color: var(--muted); font-size: 0.9rem;">Showing all 8 integrated tool groups</span>
+          <input
+            type="text"
+            id="toolSearch"
+            class="search-input"
+            placeholder="Filter tools (e.g. gmail, hitl, key)..."
+          />
+        </div>
+
+        <div class="table-wrap">
+          <table id="toolTable">
+            <thead>
+              <tr>
+                <th>Tool Group</th>
+                <th>Default</th>
+                <th>API Keys / Requirements</th>
+                <th>HITL Approval</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Utilities</strong> (Weather, Stocks, Currency)</td>
+                <td><span class="badge badge-on">ON</span></td>
+                <td><code>WEATHER_API_KEY</code>, <code>STOCK_API_KEY</code>, <code>EXCHANGE_API_KEY</code></td>
+                <td>Read-only</td>
+              </tr>
+              <tr>
+                <td><strong>Web Search</strong> (Tavily → DuckDuckGo → SearXNG)</td>
+                <td><span class="badge badge-on">ON</span></td>
+                <td>Optional <code>TAVILY_API_KEY</code> / <code>SEARXNG_URL</code></td>
+                <td>Read-only</td>
+              </tr>
+              <tr>
+                <td><strong>Context7 Docs</strong> (MCP)</td>
+                <td><span class="badge badge-off">OFF</span></td>
+                <td>Node.js &amp; <code>npx</code></td>
+                <td>Read-only</td>
+              </tr>
+              <tr>
+                <td><strong>GitHub</strong> (MCP)</td>
+                <td><span class="badge badge-off">OFF</span></td>
+                <td><code>GITHUB_PERSONAL_ACCESS_TOKEN</code></td>
+                <td><span class="badge badge-hitl">Writes / Deletes</span></td>
+              </tr>
+              <tr>
+                <td><strong>Gmail — Single Account</strong> (MCP)</td>
+                <td><span class="badge badge-off">OFF</span></td>
+                <td><code>GOOGLE_CLIENT_ID</code>, <code>GOOGLE_CLIENT_SECRET</code> + OAuth</td>
+                <td><span class="badge badge-hitl">Send / Delete / Edit</span></td>
+              </tr>
+              <tr>
+                <td><strong>Google Drive — Single Account</strong> (MCP)</td>
+                <td><span class="badge badge-off">OFF</span></td>
+                <td><code>GOOGLE_CLIENT_ID</code>, <code>GOOGLE_CLIENT_SECRET</code> + OAuth</td>
+                <td><span class="badge badge-hitl">Upload / Move / Delete</span></td>
+              </tr>
+              <tr>
+                <td><strong>Filesystem Access</strong> (MCP)</td>
+                <td><span class="badge badge-off">OFF</span></td>
+                <td>Node.js &amp; <code>npx</code> + allowed folder</td>
+                <td><span class="badge badge-hitl">Write / Edit / Delete</span></td>
+              </tr>
+              <tr>
+                <td><strong>PowerShell Shell</strong></td>
+                <td><span class="badge badge-off">OFF</span></td>
+                <td>Windows PowerShell</td>
+                <td><span class="badge badge-hitl">Every Command</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section id="download">
+      <div class="container">
+        <div class="download-box">
+          <h2>Install AI Assistant on Windows</h2>
+          <p>
+            Download the latest packaged build from GitHub Releases, extract the folder, and run
+            <code>AI-Assistant.exe</code>. No Python setup required for end users.
+          </p>
+          <div class="btn-row" style="margin-top: 1.2rem;">
+            <a class="btn btn-primary" data-download-exe href="https://github.com/satyajitshinde25/AI-Assistant/releases">
+              ⬇ Download AI-Assistant-Windows.zip
+            </a>
+            <a class="btn btn-secondary" href="docs.html#install-exe">
+              View Full Install Guide
+            </a>
+          </div>
+          <div class="hero-meta" style="color: #cbd5e1;">
+            Or clone the repo and run from source — see <a href="docs.html#install-source">Source Setup</a>.
+          </div>
+
+          <div class="steps-row">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <h4>Download &amp; Extract</h4>
+              <p>Download <code>AI-Assistant-Windows.zip</code> and extract it to a permanent folder (e.g. <code>C:\Apps\AI-Assistant</code>).</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <h4>Start PostgreSQL</h4>
+              <p>Open <strong>Docker Desktop</strong>. The launcher automatically tries to start Postgres on port <code>5442</code> via <code>docker-compose.yml</code>.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <h4>Launch &amp; Configure</h4>
+              <p>Double-click <code>AI-Assistant.exe</code>, create an account in the browser, add your API keys in <strong>API Keys &amp; Tools</strong>, and start chatting.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>✦ AI Assistant · Built with LangGraph, Gemini, PostgreSQL &amp; MCP</div>
+      <div class="footer-links">
+        <a href="docs.html">Documentation</a>
+        <a data-releases-page href="https://github.com/satyajitshinde25/AI-Assistant/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/satyajitshinde25/AI-Assistant" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

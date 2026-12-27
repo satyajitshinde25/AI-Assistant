@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — AI Assistant</title>
+  <meta
+    name="description"
+    content="Complete installation, architecture, PostgreSQL STM/LTM memory, API key, Google OAuth, HITL safety, and Windows .exe build documentation for AI Assistant."
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-dot"></span>
+        <span>AI Assistant</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#tools">Tools</a>
+        <a href="index.html#download">Download</a>
+        <a href="docs.html" class="active">Documentation</a>
+        <a href="https://github.com/satyajitshinde25/AI-Assistant" target="_blank" rel="noopener">GitHub</a>
+        <a class="nav-cta" data-download-exe href="index.html#download">Download .exe</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container docs-layout">
+    <aside class="docs-sidebar">
+      <h4>Documentation</h4>
+      <a href="#overview">Overview &amp; Requirements</a>
+      <a href="#install-exe">Install via Windows .exe</a>
+      <a href="#install-source">Run from Source</a>
+      <a href="#memory">STM &amp; LTM Architecture</a>
+      <a href="#api-keys">API Keys &amp; Tools</a>
+      <a href="#google-oauth">Google OAuth (Gmail/Drive)</a>
+      <a href="#hitl">HITL Safety Approvals</a>
+      <a href="#build-exe">Build the .exe Yourself</a>
+      <a href="#security">Security Notes</a>
+      <a href="#faq">Troubleshooting &amp; FAQ</a>
+    </aside>
+
+    <main class="docs-content">
+      <section id="overview">
+        <h1>Documentation</h1>
+        <p>
+          Welcome to the complete guide for <strong>AI Assistant</strong> — a local-first, multi-user AI workspace
+          powered by <strong>Google Gemini</strong> (<code>gemini-2.5-flash</code>), <strong>LangGraph</strong>,
+          <strong>PostgreSQL 16</strong>, <strong>Model Context Protocol (MCP)</strong> tools, and
+          <strong>Human-in-the-Loop (HITL)</strong> approvals.
+        </p>
+
+        <h3>System Requirements</h3>
+        <ul>
+          <li><strong>OS:</strong> Windows 10 or 11 (64-bit) for the <code>.exe</code> package (source runs anywhere Python 3.10+ runs).</li>
+          <li><strong>Database:</strong> <strong>Docker Desktop</strong> (recommended) to run PostgreSQL 16 on port <code>5442</code>, or your own Postgres URL.</li>
+          <li><strong>Gemini API Key:</strong> Required (<code>GOOGLE_API_KEY</code>) for chat, memory extraction, and summarization.</li>
+          <li><strong>Node.js &amp; <code>npx</code>:</strong> Optional — only needed if you turn on the <strong>Filesystem</strong> or <strong>Context7</strong> MCP tools.</li>
+        </ul>
+      </section>
+
+      <section id="install-exe">
+        <h2>Install via Windows .exe</h2>
+        <p>This is the easiest way for end users to install and test the application without setting up Python.</p>
+        <ol>
+          <li>
+            Click <a data-download-exe href="https://github.com/satyajitshinde25/AI-Assistant/releases"><strong>Download AI-Assistant-Windows.zip</strong></a>
+            (from the latest GitHub Release).
+          </li>
+          <li>Extract the entire zip file into a normal folder (for example <code>C:\Apps\AI-Assistant\</code>). <strong>Keep all files inside the folder together</strong> — do not move <code>AI-Assistant.exe</code> out of its folder.</li>
+          <li>Make sure <strong>Docker Desktop</strong> is installed and running if you want Postgres started automatically.</li>
+          <li>Double-click <code>AI-Assistant.exe</code>. A terminal window starts the server and automatically opens your browser at <code>http://localhost:8501</code>.</li>
+          <li>Click <strong>Create Account</strong>, choose a username and password, and sign in.</li>
+          <li>Open <strong>⚙ API Keys &amp; Tools</strong> in the sidebar, paste your <strong>Gemini API Key</strong> (and any other tool keys), select tools, and click <strong>Save &amp; Apply</strong>.</li>
+        </ol>
+
+        <div class="callout info">
+          <strong>Where user files are stored:</strong> When running as a packaged <code>.exe</code>, persistent files
+          (<code>.env</code>, <code>.gmail_mcp_tokens/</code>, and <code>.drive_mcp_tokens/</code>) are automatically
+          stored in <code>%LOCALAPPDATA%\AI-Assistant\</code> so upgrades never wipe your settings or Google tokens.
+        </div>
+
+        <div class="callout warn">
+          <strong>Windows SmartScreen note:</strong> Because the <code>.exe</code> is unsigned for community testing,
+          Windows may display <em>"Windows protected your PC"</em>. Click <strong>More info → Run anyway</strong> only
+          when downloading from the official GitHub repository.
+        </div>
+      </section>
+
+      <section id="install-source">
+        <h2>Run from Source</h2>
+        <p>Developers can clone the repo and run either the Streamlit UI or the CLI directly.</p>
+
+        <div class="code-block">
+          <div class="code-header"><span>PowerShell — Clone &amp; Install</span><button class="copy-btn">Copy</button></div>
+          <pre>git clone https://github.com/satyajitshinde25/AI-Assistant.git
+cd AI-Assistant
+python -m venv .venv-mcp
+.\.venv-mcp\Scripts\Activate.ps1
+pip install -r requirements.txt</pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header"><span>PowerShell — Configure .env &amp; Start Postgres</span><button class="copy-btn">Copy</button></div>
+          <pre>Copy-Item .env.example .env
+# Edit .env to add GOOGLE_API_KEY (optional if entered in UI)
+docker compose up -d</pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header"><span>PowerShell — Run Web App or CLI</span><button class="copy-btn">Copy</button></div>
+          <pre># Streamlit web app
+.\.venv-mcp\Scripts\streamlit.exe run app.py
+
+# Or terminal CLI
+.\.venv-mcp\Scripts\python.exe main.py</pre>
+        </div>
+      </section>
+
+      <section id="memory">
+        <h2>Short-Term &amp; Long-Term Memory Architecture</h2>
+        <p>
+          Both memory layers live inside <strong>PostgreSQL 16</strong> (default URL:
+          <code>postgresql://postgres:postgres@localhost:5442/postgres?sslmode=disable</code>).
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Short-Term Memory (STM)</h3>
+            <p>
+              Implemented in <code>memory/stm.py</code> using LangGraph's <code>PostgresSaver</code> (wrapped by
+              <code>AsyncCompatiblePostgresSaver</code> for Windows asyncio + stdio MCP compatibility). Keeps the last
+              <strong>2 complete user turns</strong> verbatim and summarizes older turns into <code>summary</code>
+              using <code>RemoveMessage</code> so tool call sequences never split.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Long-Term Memory (LTM)</h3>
+            <p>
+              Implemented in <code>memory/ltm.py</code> using LangGraph's <code>PostgresStore</code> under namespace
+              <code>("user", user_id, "details")</code>. On every user message, <code>remember_node</code> extracts
+              atomic facts with structured output (<code>MemoryItem</code> / <code>MemoryDecision</code>), skips
+              duplicates (<code>is_new=false</code>), and persists only new facts.
+            </p>
+          </div>
+        </div>
+
+        <h3>Database Tables</h3>
+        <ul>
+          <li><code>checkpoints</code>, <code>checkpoint_blobs</code>, <code>checkpoint_writes</code> — Auto-created by <code>PostgresSaver.setup()</code>.</li>
+          <li><code>store</code> — Auto-created by <code>PostgresStore.setup()</code> for cross-chat LTM memories.</li>
+          <li><code>users</code> — Stores <code>user_id</code>, <code>username</code>, and salted PBKDF2 password hash.</li>
+          <li><code>user_settings</code> — Stores each user's API keys JSON and enabled tool toggles JSON.</li>
+          <li><code>chats</code> &amp; <code>chat_messages</code> — Stores sidebar chat list and full UI display history (so older messages remain visible after STM trims them from LLM context).</li>
+        </ul>
+      </section>
+
+      <section id="api-keys">
+        <h2>API Keys &amp; Tool Selector</h2>
+        <p>
+          Open <strong>⚙ API Keys &amp; Tools</strong> in the sidebar. Keys left blank fall back to values in
+          <code>.env</code> if present. All keys are isolated per turn using Python <code>contextvars.ContextVar</code>
+          so concurrent users never overwrite each other's keys.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Variable</th>
+                <th>Purpose</th>
+                <th>Required?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>GOOGLE_API_KEY</code></td>
+                <td>Google Gemini model for chat, LTM extraction &amp; STM summary</td>
+                <td><span class="badge badge-hitl">Required</span></td>
+              </tr>
+              <tr>
+                <td><code>TAVILY_API_KEY</code></td>
+                <td>Primary web search provider (falls back to DuckDuckGo automatically)</td>
+                <td>Optional</td>
+              </tr>
+              <tr>
+                <td><code>SEARXNG_URL</code></td>
+                <td>Self-hosted SearXNG fallback search URL</td>
+                <td>Optional</td>
+              </tr>
+              <tr>
+                <td><code>WEATHER_API_KEY</code></td>
+                <td>WeatherAPI key for live city weather</td>
+                <td>Optional</td>
+              </tr>
+              <tr>
+                <td><code>STOCK_API_KEY</code></td>
+                <td>Alpha Vantage key for stock quotes</td>
+                <td>Optional</td>
+              </tr>
+              <tr>
+                <td><code>EXCHANGE_API_KEY</code></td>
+                <td>ExchangeRate-API key for currency conversion</td>
+                <td>Optional</td>
+              </tr>
+              <tr>
+                <td><code>GITHUB_PERSONAL_ACCESS_TOKEN</code></td>
+                <td>GitHub PAT for GitHub MCP tools</td>
+                <td>For GitHub</td>
+              </tr>
+              <tr>
+                <td><code>GOOGLE_CLIENT_ID</code> / <code>GOOGLE_CLIENT_SECRET</code></td>
+                <td>Desktop App OAuth credentials for single-account Gmail &amp; Drive</td>
+                <td>For Gmail/Drive</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="google-oauth">
+        <h2>First-Time Google OAuth Setup (Gmail &amp; Drive)</h2>
+        <p>
+          Unlike multi-account personal prototypes, this product uses a clean <strong>single Gmail account</strong> and
+          <strong>single Google Drive account</strong> per user, with encrypted token storage isolated by <code>user_id</code>.
+        </p>
+        <ol>
+          <li>Open <strong>Google Cloud Console → APIs &amp; Services → Credentials</strong>.</li>
+          <li>Click <strong>Create Credentials → OAuth client ID</strong> and choose application type <strong>Desktop app</strong>.</li>
+          <li>Configure the <strong>OAuth consent screen</strong>. If it is in <em>Testing</em> mode, add the Gmail address(es) you will sign in with under <strong>Test users</strong>.</li>
+          <li>Paste the <strong>Client ID</strong> and <strong>Client Secret</strong> into <strong>API Keys &amp; Tools</strong> inside the app.</li>
+          <li>Check <strong>Gmail</strong> and/or <strong>Google Drive</strong> and click <strong>Save &amp; Apply</strong>.</li>
+          <li>Your default web browser opens Google's permission approval screen automatically. After you approve, encrypted tokens are saved locally inside <code>.gmail_mcp_tokens/{user_id}/</code> or <code>.drive_mcp_tokens/{user_id}/</code>.</li>
+          <li>The sidebar updates to <strong>● Connected</strong>. To switch Google accounts or reset expired credentials, click <strong>Disconnect Gmail</strong> or <strong>Disconnect Drive</strong>.</li>
+        </ol>
+      </section>
+
+      <section id="hitl">
+        <h2>Human-in-the-Loop (HITL) Safety</h2>
+        <p>
+          <strong>HITL is ON by default</strong> for every new account. Whenever the assistant tries to call a mutating
+          or high-impact tool, LangGraph pauses execution with <code>interrupt(...)</code> and renders an
+          <strong>Approve / Reject</strong> card directly inside the chat.
+        </p>
+        <ul>
+          <li><strong>Gmail:</strong> Sending, replying, forwarding, deleting, trashing, drafting, or modifying labels pauses for approval. Searching and reading emails run normally.</li>
+          <li><strong>Google Drive:</strong> Uploading, creating, moving, renaming, copying, updating, sharing, or deleting files pauses for approval. Listing and reading run normally.</li>
+          <li><strong>Filesystem:</strong> Writing, editing, moving, deleting, or creating files/directories pauses for approval.</li>
+          <li><strong>GitHub:</strong> Creating, updating, deleting, merging, commenting, or closing issues/PRs pauses for approval.</li>
+          <li><strong>PowerShell Shell:</strong> <strong>Every</strong> command pauses for explicit approval.</li>
+        </ul>
+        <p>
+          You can also view the top-right status pill (<strong>🛡 HITL ON</strong>) or toggle the checkbox inside
+          <strong>API Keys &amp; Tools</strong>.
+        </p>
+      </section>
+
+      <section id="build-exe">
+        <h2>Build the Windows .exe Yourself</h2>
+        <p>
+          To rebuild the standalone Windows package after modifying the source code, run the included PyInstaller script:
+        </p>
+        <div class="code-block">
+          <div class="code-header"><span>PowerShell — Build .exe</span><button class="copy-btn">Copy</button></div>
+          <pre>.\build_exe.ps1</pre>
+        </div>
+        <p>
+          The finished bundle is written to <code>dist\AI-Assistant\AI-Assistant.exe</code>. To publish a new release
+          for this website's Download button:
+        </p>
+        <ol>
+          <li>Zip the entire <code>dist\AI-Assistant\</code> folder and name it <code>AI-Assistant-Windows.zip</code>.</li>
+          <li>Open your GitHub repo → <strong>Releases → Draft a new release</strong>.</li>
+          <li>Attach <code>AI-Assistant-Windows.zip</code> and click <strong>Publish release</strong>.</li>
+        </ol>
+        <p>
+          The download buttons on this website automatically point to
+          <code>releases/latest/download/AI-Assistant-Windows.zip</code> (configurable at the top of
+          <code>website/script.js</code>).
+        </p>
+      </section>
+
+      <section id="security">
+        <h2>Security Notes</h2>
+        <ul>
+          <li>User passwords are stored as salted <strong>PBKDF2-HMAC-SHA256</strong> hashes (<code>120,000</code> iterations).</li>
+          <li>OAuth tokens are encrypted locally via <code>FileOAuthStore</code> with a random key stored in Windows Credential Manager (<code>keyring</code>).</li>
+          <li><code>.env</code>, <code>.gmail_mcp_tokens/</code>, <code>.drive_mcp_tokens/</code>, <code>dist/</code>, and <code>build/</code> are ignored by <code>.gitignore</code>.</li>
+          <li>For a public internet-hosted SaaS deployment, add HTTPS, encrypt API keys at rest in PostgreSQL, and disable local Filesystem/Shell tools.</li>
+        </ul>
+      </section>
+
+      <section id="faq">
+        <h2>Troubleshooting &amp; FAQ</h2>
+        <h3>"Could not connect to PostgreSQL"</h3>
+        <p>Make sure Docker Desktop is running, then run <code>docker compose up -d</code> and confirm port <code>5442</code> is open. You can also set a custom <code>DATABASE_URL</code> in <code>.env</code>.</p>
+
+        <h3>"Missing GOOGLE_API_KEY"</h3>
+        <p>Open <strong>⚙ API Keys &amp; Tools</strong> in the sidebar, paste your Gemini API key from Google AI Studio, and click <strong>Save &amp; Apply</strong>.</p>
+
+        <h3>Google OAuth shows "Access blocked: app has not completed verification"</h3>
+        <p>In Google Cloud Console, go to <strong>OAuth consent screen → Test users</strong> and add the exact Gmail address you are trying to authorize.</p>
+
+        <h3>Filesystem or Context7 fails to load</h3>
+        <p>Both servers run via <code>npx</code>. Install <strong>Node.js (LTS)</strong> so <code>npx</code> is available on your PATH, then click <strong>Save &amp; Apply</strong>.</p>
+
+        <h3>How do I forget a saved memory?</h3>
+        <p>Open <strong>🧠 Memory (LTM &amp; STM)</strong> in the sidebar and click the <code>×</code> button next to any memory item.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>✦ AI Assistant Documentation</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a data-releases-page href="https://github.com/satyajitshinde25/AI-Assistant/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/satyajitshinde25/AI-Assistant" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
